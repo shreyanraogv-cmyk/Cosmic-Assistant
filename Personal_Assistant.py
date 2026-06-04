@@ -4,7 +4,6 @@ import difflib
 import random
 from google import genai 
 
-# 🌟 Page configuration for a centered, cosmic layout
 st.header("🚀 Cosmic Assistant - Your Personal AI Chatbot")
 st.subheader("🛰️ Transmitting across the galaxy... Ask me anything, Shreyan!")
 st.set_page_config(page_title="Cosmic Assistant", page_icon="🚀", layout="centered")
@@ -12,7 +11,6 @@ st.set_page_config(page_title="Cosmic Assistant", page_icon="🚀", layout="cent
 st.sidebar.title("🐙 Navigation Menu")
 option = st.sidebar.selectbox("Choose an option", ["Home", "About", "Contact"])
 
-# --- SIDEBAR OPTIONS CONTENT ---
 if option == "About":
     st.title("ℹ️ About This App")
     st.markdown("""
@@ -33,9 +31,7 @@ elif option == "Contact":
     *  ** 📱: +91 1234567890
     """)
 
-# Main app logic runs when "Home" is selected
 elif option == "Home":
-    # 2. Main App: Security & GitHub Finder
     secure_password = "Cosmic"
 
 st.markdown("""
@@ -73,22 +69,17 @@ st.markdown("""
     </style>
     """, unsafe_allow_html=True)
 
-# App Header
 st.title("🛰️ Cosmic Assistant")
 st.caption("🌠 Transmitting across the galaxy... Ask me anything, Shreyan!")
 st.write("---")
 
-# 🔑 Initialize Gemini Client
-# Best practice: Enter your API key here, or set it as GEMINI_API_KEY environment variable
-API_KEY = "AIzaSyC21094j9b4zC-pQWseNckvEcV46Rjdd2E" 
+API_KEY = "YOUR_API_KEY" 
 
-if API_KEY == "AIzaSyC21094j9b4zC-pQWseNckvEcV46Rjdd2E":
+if API_KEY == "YOUR_API_KEY":
     st.warning("⚠️ Please insert your Google Gemini API Key in the code to unlock infinite cosmic knowledge!")
 
-# We pass the api_key parameter directly to the client
 client = genai.Client(api_key=API_KEY)
 
-# Personal responses dictionary (Kept so it remembers details specific to you!)
 personal_responses = {
     "Hi": "🛰️ *Beep boop* Connection established! Hello Shreyan! Hope things are stellar at school today! 🚀",
     "Hello": "👋 Greetings, space traveler! Ready to conquer the cosmos today? 🌟",
@@ -105,41 +96,33 @@ personal_responses = {
     "Bye": "👋 Rocket thrusters engaged! Goodbye Shreyan, see you in the next solar system! 🚀"
 }
 
-# 🛠️ Helper function to create the typing effect word by word
 def stream_text(text):
     for word in text.split(" "):
         yield word + " "
         time.sleep(0.03)
 
-# 💾 Initialize space logs (chat history) inside session state
 if "space_logs" not in st.session_state:
     st.session_state.space_logs = [
         {"role": "assistant", "content": "🛸 SYSTEM READY: Infinite communications matrix online. What knowledge shall we retrieve from the cosmos today, Shreyan? ✨"}
     ]
 
-# 📡 Render all past communications from the space logs
 for log in st.session_state.space_logs:
     with st.chat_message(log["role"]):
         st.markdown(log["content"])
 
-# 💬 Real Chat Input box
 message = st.chat_input("Send a transmission to your bot...")
 
-# Handle active transmission
 if message:
     
-    # 🧑‍💻 Instantly display and log user message
     with st.chat_message("user"):
         st.markdown(message)
     st.session_state.space_logs.append({"role": "user", "content": message})
         
-    # 🤖 Process and display the Assistant response
     with st.chat_message("assistant"):
         
         lowered_msg = message.lower()
         reply_text = ""
         
-        # 1. First, check if it's a personal question from your hardcoded dictionary
         possible_matches = list(personal_responses.keys())
         closest_matches = difflib.get_close_matches(message, possible_matches, n=1, cutoff=0.7)
         
@@ -154,10 +137,8 @@ if message:
                 "swimming laps 🏊‍♂️ or hitting gravity-defying shots on the basketball court! 🏀"
             )
             
-        # 2. If it's not a personal question, tap into the infinite power of the API!
         else:
             try:
-                # System instructions ensure the AI keeps your awesome cosmic personality
                 system_instruction = (
                     "You are 'Cosmic Assistant', a witty, space-themed AI assistant built for Shreyan, "
                     "a 15-year-old Grade 10 student. Use space emojis, sci-fi terms, and maintain a cool, "
@@ -165,7 +146,6 @@ if message:
                     "history, math, coding, or general trivia, but always frame them within your cosmic persona."
                 )
                 
-                # Fetch response from Gemini
                 response = client.models.generate_content(
                     model='gemini-2.5-flash',
                     contents=message,
@@ -176,8 +156,6 @@ if message:
             except Exception as e:
                 reply_text = f"🛰️ *Static* Connection interrupted! Could not reach the cosmic supercomputer. Error: {str(e)}"
             
-        # 🚀 Stream the text using native Streamlit write_stream features
         full_response = st.write_stream(stream_text(reply_text))
         
-        # Save exact string response to history logs
         st.session_state.space_logs.append({"role": "assistant", "content": full_response})
