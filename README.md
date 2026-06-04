@@ -61,7 +61,7 @@ API_KEY = "your_api_key_here"
 > ```bash
 > export GEMINI_API_KEY="your_api_key_here"
 > ```
-> Then in the code: `API_KEY = os.environ.get("GEMINI_API_KEY")`
+> Then in the code: `API_KEY = 'YOUR_API_KEY`
 
 ### 4. Run the app
 ```bash
@@ -127,6 +127,3 @@ Built by **Shreyan** — Grade 10 student at Chirec International School, passio
 
 ---
 
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
