@@ -37,6 +37,7 @@ A space-themed personal AI chatbot built with **Streamlit** and powered by **Goo
 ---
 
 ## ⚙️ Installation & Setup
+## This can be done in visual code as well
 
 ### 1. Clone the repository
 ```bash
@@ -53,15 +54,6 @@ pip install -r requirements.txt
 - Go to [https://aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey)
 - Create a free API key
 - Replace the `API_KEY` value in the code:
-```python
-API_KEY = "your_api_key_here"
-```
-
-> 💡 **Recommended:** Use an environment variable instead of hardcoding your key:
-> ```bash
-> export GEMINI_API_KEY="your_api_key_here"
-> ```
-> Then in the code: `API_KEY = 'YOUR_API_KEY`
 
 ### 4. Run the app
 ```bash
